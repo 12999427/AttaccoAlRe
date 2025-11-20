@@ -1,0 +1,32 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace AttaccoAlRe
+{
+    internal class Re : Personaggio
+    {
+
+        public event EventHandler ReAttaccato;
+        private string file;
+
+        public Re(string nome, EventHandler<RiceviMessaggioEventArgs> function, string file) : base(nome, false, function)
+        {
+
+        }
+
+        public void VieneAttaccato ()
+        {
+            using (StreamWriter sw = new StreamWriter(file))
+            {
+                sw.WriteLine($"Il Re {Nome} è sotto attacco");
+            }
+
+            ReAttaccato.Invoke(this, EventArgs.Empty);
+
+            InviaMessaggio?.Invoke(this, new RiceviMessaggioEventArgs($"Il Re {Nome} è sotto attacco"));
+        }
+    }
+}
