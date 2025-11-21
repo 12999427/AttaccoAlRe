@@ -14,19 +14,19 @@ namespace AttaccoAlRe
 
         public Re(string nome, EventHandler<RiceviMessaggioEventArgs> function, string file) : base(nome, false, function)
         {
-
+            this.file = file;
         }
 
         public void VieneAttaccato ()
         {
-            using (StreamWriter sw = new StreamWriter(file))
+            using (StreamWriter sw = new StreamWriter(file, true))
             {
                 sw.WriteLine($"Il Re {Nome} è sotto attacco");
             }
 
-            ReAttaccato.Invoke(this, EventArgs.Empty);
-
             InviaMessaggio?.Invoke(this, new RiceviMessaggioEventArgs($"Il Re {Nome} è sotto attacco"));
+
+            ReAttaccato.Invoke(this, EventArgs.Empty);
         }
     }
 }
