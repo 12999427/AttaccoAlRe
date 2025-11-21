@@ -26,7 +26,7 @@ namespace AttaccoAlRe
 
             InviaMessaggio?.Invoke(this, new RiceviMessaggioEventArgs($"Il Re {Nome} è sotto attacco"));
 
-            ReAttaccato.Invoke(this, EventArgs.Empty);
+            ReAttaccato?.Invoke(this, EventArgs.Empty);
         }
     }
 }

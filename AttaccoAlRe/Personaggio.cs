@@ -22,10 +22,11 @@ namespace AttaccoAlRe
             InviaMessaggio += function;
         }
 
-        public bool Cattura(bool catturato=true)
+        public virtual bool Cattura(bool catturato=true)
         {
             if (Catturabile)
             {
+                //InviaMessaggio?.Invoke(this, new RiceviMessaggioEventArgs($"Il personaggio {Nome} è stato catturato"));
                 Catturato = catturato;
                 return true;
             }

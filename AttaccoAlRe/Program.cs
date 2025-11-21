@@ -39,7 +39,7 @@
                     PersonaggiComuni.Add(nomePedone, new Pedone(nomePedone, re, DelegatoStampa));
                 }
 
-                if (content.Length > 103)
+                if (content.Length > 104)
                     throw new Exception("troppo lungo");
 
                 for (int i = 3; i<content.Length; i++)
@@ -53,14 +53,22 @@
 
                     else if (content[i].Split()[0] == "Cattura")
                     {
-                        PersonaggioComune pc = PersonaggiComuni[content[i].Split()[1]];
-                        if (!pc.Catturato)
-                            pc.Cattura();
-                        else
-                            throw new Exception("cattura gia fatta");
+                        try
+                        {
+                            PersonaggioComune pc = PersonaggiComuni[content[i].Split()[1]];
+                            if (!pc.Catturato)
+                            {
+                                pc.Cattura();
+                                PersonaggiComuni.Remove(pc.Nome);
+                                re.ReAttaccato -= pc.AzioneQuandoReAttaccato;
+                            }
+                            else
+                                throw new Exception("cattura gia fatta");
+                        }
+                        catch { }
                     }
 
-                    else if (content[i] == "End")
+                    else if (content[i].Trim() == "End")
                         return;
 
                     else

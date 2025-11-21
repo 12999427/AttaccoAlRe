@@ -8,7 +8,7 @@ namespace AttaccoAlRe
 {
     internal abstract class PersonaggioComune : Personaggio
     {
-        public PersonaggioComune(string nome, Re re, EventHandler<RiceviMessaggioEventArgs> function) : base(nome, false, function)
+        public PersonaggioComune(string nome, Re re, EventHandler<RiceviMessaggioEventArgs> function) : base(nome, true, function)
         {
             re.ReAttaccato += AzioneQuandoReAttaccato;
         }
